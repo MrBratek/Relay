@@ -54,7 +54,7 @@ It helps answer a simple question:
 <br />
 
 <p align="center">
-  <img src="./.github/assets/relay-map.png" alt="Relay contribution map" />
+  <img src="./.github/assets/relay-map.gif" alt="Relay contribution map" />
 </p>
 
 ## How it works
