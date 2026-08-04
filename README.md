@@ -118,7 +118,7 @@ npm run dev
 Then open:
 
 ```md
-Then open `http://localhost:3000`.
+`http://localhost:3000`.
 ```
 
 ## Tech stack
