@@ -153,7 +153,7 @@ The current focus is on:
 - [x] Contribution analysis
 - [x] Relay visual system
 - [x] Interactive Relay Map
-- [ ] Public deployment
+- [x] Public deployment
 - [ ] Real-world contributor testing
 - [ ] Feedback-driven improvements
 - [ ] First stable release
