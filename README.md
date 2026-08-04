@@ -124,11 +124,9 @@ Start the development server:
 npm run dev
 ```
 
-Then open:
 
-```md
 Then open `http://localhost:3000`.
-```
+
 
 ## Tech stack
 
