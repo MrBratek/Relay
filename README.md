@@ -9,6 +9,12 @@
 </p>
 
 <p align="center">
+  <a href="https://relay-bratek.vercel.app">Open Relay</a>
+  ·
+  <a href="https://github.com/MrBratek/Relay/releases/latest">Latest release</a>
+</p>
+
+<p align="center">
   <a href="#features">Features</a>
   ·
   <a href="#how-it-works">How it works</a>
@@ -78,7 +84,6 @@ It helps answer a simple question:
   <img src="./.github/assets/relay-demo.gif" alt="Relay demo" />
 </p>
 
-> Demo media will be updated as Relay approaches its first public release.
 
 ## Getting started
 
@@ -95,10 +100,14 @@ Install dependencies:
 npm install
 ```
 
-Create your environment file:
+Create `.env.local` from `.env.example`:
 
 ```bash
 cp .env.example .env.local
+```
+On Windows PowerShell:
+```bash
+Copy-Item .env.example .env.local
 ```
 
 Optionally add a GitHub token:
@@ -118,7 +127,7 @@ npm run dev
 Then open:
 
 ```md
-`http://localhost:3000`.
+Then open `http://localhost:3000`.
 ```
 
 ## Tech stack
@@ -154,6 +163,7 @@ The current focus is on:
 - [x] Relay visual system
 - [x] Interactive Relay Map
 - [x] Public deployment
+- [x] First public release
 - [ ] Real-world contributor testing
 - [ ] Feedback-driven improvements
 - [ ] First stable release
