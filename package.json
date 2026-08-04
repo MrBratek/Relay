@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "marked": "^18.0.9",
-    "next": "16.3.0",
+    "next": "16.1.6",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "sanitize-html": "^2.17.6"
@@ -26,5 +26,9 @@
     "eslint-config-next": "16.3.0",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "allowScripts": {
+    "sharp@0.34.5": true,
+    "unrs-resolver@1.12.2": true
   }
 }
