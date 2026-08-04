@@ -21,7 +21,7 @@
 <br />
 
 <p align="center">
-  <img src="./.github/assets/relay-hero.png" alt="Relay interface preview" />
+  <img src="./.github/assets/relay-hero.gif" alt="Relay interface preview" />
 </p>
 
 ## About
