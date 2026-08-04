@@ -85,7 +85,7 @@ It helps answer a simple question:
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Relay.git
+git clone https://github.com/MrBratek/Relay.git
 cd Relay
 ```
 
@@ -117,8 +117,8 @@ npm run dev
 
 Then open:
 
-```text
-http://localhost:3000
+```md
+Then open `http://localhost:3000`.
 ```
 
 ## Tech stack
@@ -168,4 +168,4 @@ For now, feel free to open an issue if you find a bug, have an idea, or want to 
 
 ## License
 
-License information will be added before the first public release.
+Relay is available under the [MIT License](./LICENSE).
