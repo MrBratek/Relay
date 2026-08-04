@@ -1,0 +1,585 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2f1ed;
+  --foreground: #171717;
+  --secondary: #70706b;
+  --accent: #ff5c35;
+  --line: #dad8d0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-instrument-serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+::selection {
+  background: rgba(255, 92, 53, 0.18);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Text inputs already signal focus through their underline rule. */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+.md {
+  max-width: 72ch;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--foreground);
+  overflow-wrap: break-word;
+}
+
+.md > :first-child {
+  margin-top: 0;
+}
+
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  margin: 1.6em 0 0.5em;
+}
+
+.md h1 {
+  font-size: 1.45rem;
+}
+
+.md h2 {
+  font-size: 1.2rem;
+}
+
+.md h3,
+.md h4 {
+  font-size: 1.05rem;
+}
+
+.md p {
+  margin: 0.8em 0;
+}
+
+.md a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md ul,
+.md ol {
+  margin: 0.8em 0;
+  padding-left: 1.4em;
+}
+
+.md ul {
+  list-style: disc;
+}
+
+.md ol {
+  list-style: decimal;
+}
+
+.md li {
+  margin: 0.3em 0;
+}
+
+.md li > ul,
+.md li > ol {
+  margin: 0.2em 0;
+}
+
+.md code {
+  background: rgba(23, 23, 23, 0.07);
+  border-radius: 3px;
+  font-size: 0.88em;
+  padding: 0.15em 0.35em;
+}
+
+.md pre {
+  background: rgba(23, 23, 23, 0.07);
+  margin: 1em 0;
+  overflow-x: auto;
+  padding: 1em;
+}
+
+.md pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.md blockquote {
+  border-left: 2px solid var(--line);
+  color: var(--secondary);
+  margin: 1em 0;
+  padding-left: 1em;
+}
+
+.md hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 1.6em 0;
+}
+
+.md table {
+  border-collapse: collapse;
+  font-size: 0.9em;
+  margin: 1em 0;
+}
+
+.md th,
+.md td {
+  border: 1px solid var(--line);
+  padding: 0.4em 0.8em;
+}
+
+.md th {
+  font-weight: 600;
+}
+
+.md img {
+  height: auto;
+  max-width: 100%;
+}
+
+.md input[type="checkbox"] {
+  margin-right: 0.4em;
+}
+
+/* ---------------------------------------------------------------------------
+   Phase 5 · Motion system
+--------------------------------------------------------------------------- */
+
+/* Route-level entrance. Runs on mount for each navigation. */
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.route-fade {
+  animation: route-in 0.32s ease-out;
+}
+
+/* Scroll-linked reveal. Elements sit visible by default (SSR / no-JS
+   friendly); only after JS arms them do they hide and then reveal on view.
+   Transitions live on the actual element classes (sr-up / sr-line) so the
+   class flip animates. */
+.sr-up,
+.sr-line {
+  transition: opacity 0.4s cubic-bezier(0.33, 1, 0.68, 1),
+    transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.sr-up.sr-hidden {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.sr-line {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sr-line.sr-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.sr-up.sr-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Open Issues row entrance. `.issues-enter` is added once when the list
+   first enters the viewport; rows fade and rise in a short capped stagger
+   (the delay clamps so long lists never leave the tail waiting). Skipped
+   under prefers-reduced-motion, and filtered-out rows skip it entirely. */
+.issues-enter li {
+  animation: issue-in 0.3s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+.issues-enter li.opacity-35 {
+  animation: none;
+}
+
+@keyframes issue-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Homepage hero. Children carry .reveal and an inline --d delay. */
+.hero .reveal,
+.hero .hero-phrase {
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-init .reveal,
+  .hero-init .hero-phrase {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out,
+      border-color 0.5s ease-out;
+    transition-delay: var(--d, 0ms);
+  }
+
+  .hero-init .hero-phrase {
+    display: inline-block;
+  }
+
+  .hero-on .reveal,
+  .hero-on .hero-phrase {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-init .repo-rule {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1)
+      0.35s;
+  }
+
+  .hero-on .repo-rule {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Homepage · typewriter decoration
+   A calm editorial accent on the right of the hero. Reserves a fixed width
+   for the longest word so nothing shifts as it types; only appears on wide
+   desktop so it never competes with the input or overflows on tablet/mobile.
+--------------------------------------------------------------------------- */
+
+.tw {
+  position: absolute;
+  top: 9rem;
+  right: 0;
+  display: none;
+  min-width: 11ch;
+  color: var(--secondary);
+  font-size: clamp(2rem, 2.5vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+@media (min-width: 1280px) {
+  .tw {
+    display: block;
+  }
+}
+
+.tw-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 3px;
+  vertical-align: -0.14em;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tw-caret {
+    animation: tw-blink 1.1s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes tw-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.tw-static {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tw-visual {
+    display: none;
+  }
+
+  .tw-static {
+    display: inline;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Phase 5 · Relay Map
+--------------------------------------------------------------------------- */
+
+.map-edge {
+  stroke: var(--foreground);
+  stroke-width: 1;
+  transition: stroke-opacity 0.25s ease;
+}
+
+.map-edge.e-struct {
+  stroke-opacity: 0.16;
+}
+
+.map-edge.e-w1 {
+  stroke-opacity: 0.24;
+}
+
+.map-edge.e-w2 {
+  stroke-opacity: 0.34;
+}
+
+.map-edge.e-hov,
+.map-edge.e-sel {
+  stroke-opacity: 0.55;
+}
+
+.map-edge.e-dim {
+  stroke-opacity: 0.1;
+}
+
+.map-node {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transform: translate(-50%, -50%);
+  text-align: left;
+  cursor: pointer;
+  padding: 6px;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+}
+
+@media (pointer: coarse) {
+  .map-node {
+    padding: 12px 10px;
+  }
+}
+
+.map-node-flip {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.map-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 9999px;
+  background: var(--foreground);
+  opacity: 0.55;
+  transition: background-color 0.25s ease, opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.map-nodelabel {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.map-name {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.map-count {
+  font-size: 11px;
+  color: var(--secondary);
+}
+
+.map-node:hover .map-dot,
+.map-node:focus-visible .map-dot {
+  background: var(--accent);
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.map-node-sel .map-dot {
+  background: var(--accent);
+  opacity: 1;
+}
+
+.map-node-sel .map-name {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.map-node-sel .map-count {
+  color: var(--accent);
+}
+
+.map-node-dim:not(:hover):not(:focus-visible) .map-nodelabel {
+  opacity: 0.55;
+}
+
+.map-node-dim:not(:hover):not(:focus-visible) .map-dot {
+  opacity: 0.35;
+}
+
+/* Entrance choreography (once, when the map scrolls into view).
+   `backwards` keeps the from-state during the stagger delay and then
+   returns the element to its natural styles, so hover states still work. */
+@media (prefers-reduced-motion: no-preference) {
+  .map-running .map-edge {
+    stroke-dasharray: var(--ed, 0) var(--ed, 0);
+    animation: map-edge-in 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation-delay: var(--edelay, 0ms);
+  }
+
+  .map-running .map-dot {
+    animation: map-node-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation-delay: var(--ndelay, 0ms);
+  }
+
+  .map-running .map-nodelabel {
+    animation: map-label-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation-delay: var(--ldelay, 0ms);
+  }
+}
+
+@keyframes map-edge-in {
+  from {
+    stroke-dashoffset: var(--ed, 0);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes map-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes map-label-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Phase 5 · Reduced motion
+--------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-up,
+  .sr-hidden,
+  .sr-line {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sr-up,
+  .sr-hidden,
+  .sr-line,
+  .route-fade,
+  .map-edge,
+  .map-dot,
+  .map-nodelabel,
+  .map-node,
+  .issues-enter li {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scrollbar · native, subtle
+   A narrow pill in the Relay accent that disappears into the page; no
+   arrows, no track, no shadows. Applies globally, nested scroll areas
+   included, and does not replace native scrolling.
+--------------------------------------------------------------------------- */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ff5c35 transparent;
+}
+
+/* Chromium / WebKit */
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 92, 53, 0.5);
+  border-radius: 999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 92, 53, 0.85);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
