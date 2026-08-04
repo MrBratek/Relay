@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./.github/assets/relay-logo.svg" width="110" alt="Relay logo" />
+  <img src="./.github/assets/relay-logo.png" width="110" alt="Relay logo" />
 </p>
 
 <h1 align="center">Relay</h1>
