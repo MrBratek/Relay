@@ -112,12 +112,12 @@ export function RepoIssues({ owner, repo, issues }: RepoIssuesProps) {
                 href={`/repo/${owner}/${repo}/issues/${issue.number}`}
                 aria-disabled={!matches}
                 tabIndex={matches ? 0 : -1}
-                className={`group flex items-baseline gap-4 py-6 md:gap-6 ${
+                className={`group flex items-start gap-3 py-6 sm:items-baseline sm:gap-4 md:gap-6 ${
                   matches ? "" : "pointer-events-none"
                 }`}
               >
                 <span
-                  className={`w-14 shrink-0 font-mono text-sm tabular-nums transition-colors duration-300 ${
+                  className={`w-12 shrink-0 font-mono text-sm tabular-nums transition-colors duration-300 sm:w-14 ${
                     matches
                       ? "text-secondary group-hover:text-accent"
                       : "text-secondary/50"
@@ -127,7 +127,7 @@ export function RepoIssues({ owner, repo, issues }: RepoIssuesProps) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span
-                    className={`block font-medium leading-snug transition-[color,transform] duration-300 group-hover:translate-x-0.5 ${
+                    className={`block min-w-0 font-medium leading-snug break-words transition-[color,transform] duration-300 group-hover:translate-x-0.5 ${
                       matches
                         ? "text-foreground group-hover:text-accent"
                         : "text-secondary/60"
@@ -135,7 +135,7 @@ export function RepoIssues({ owner, repo, issues }: RepoIssuesProps) {
                   >
                     {issue.title}
                   </span>
-                  <span className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-secondary">
+                  <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-secondary sm:gap-x-4">
                     {issue.labels.length > 0 ? (
                       <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         {issue.labels.map((label) => (

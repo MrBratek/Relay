@@ -7,7 +7,7 @@ export default function DiscoverPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-6 py-24 md:px-10">
+      <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 py-20 sm:px-6 sm:py-24 md:px-10">
         <RouteFade>
           <ScrollReveal variant="up">
             <p className="text-sm uppercase tracking-widest text-secondary">
@@ -15,7 +15,7 @@ export default function DiscoverPage() {
             </p>
           </ScrollReveal>
           <ScrollReveal variant="up" delay={60}>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-6xl">
               Browsing arrives{" "}
               <em className="font-serif font-normal italic">later.</em>
             </h1>

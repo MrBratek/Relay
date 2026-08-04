@@ -44,7 +44,7 @@ export default async function IssuePage({ params }: IssuePageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1440px] px-6 py-12 md:px-10">
+      <main className="mx-auto w-full max-w-[1440px] px-5 py-10 sm:px-6 sm:py-12 md:px-10">
         <RouteFade>
           <p className="mb-6 text-sm text-secondary">
             <Link

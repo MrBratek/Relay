@@ -36,8 +36,8 @@ export function RepoHeader({ repo }: { repo: Repository }) {
 
   return (
     <header className="pb-16 pt-12">
-      <p className="text-sm text-secondary">{repo.owner}</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight md:text-6xl">
+      <p className="text-sm text-secondary break-words">{repo.owner}</p>
+      <h1 className="mt-2 min-w-0 text-3xl font-semibold tracking-tight break-words md:text-6xl">
         {repo.name}
       </h1>
       {repo.description ? (

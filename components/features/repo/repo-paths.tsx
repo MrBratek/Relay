@@ -62,7 +62,7 @@ export function RepoPaths({ repo, map }: RepoPathsProps) {
                     onPointerLeave={() => setHovered(null)}
                     onFocus={() => setHovered(node.id)}
                     onBlur={() => setHovered(null)}
-                    className="group grid w-full grid-cols-[3rem_1fr] items-baseline gap-x-6 py-8 text-left md:grid-cols-[4rem_1fr_2fr]"
+                    className="group grid w-full grid-cols-[2.5rem_1fr] items-baseline gap-x-4 py-8 text-left sm:grid-cols-[3rem_1fr] sm:gap-x-6 md:grid-cols-[4rem_1fr_2fr]"
                   >
                     <span
                       className={`font-mono text-sm tabular-nums transition-colors duration-300 ${
@@ -73,7 +73,7 @@ export function RepoPaths({ repo, map }: RepoPathsProps) {
                     </span>
                     <span className="min-w-0">
                       <span
-                        className={`inline-block text-lg font-medium tracking-tight decoration-accent decoration-2 underline-offset-[5px] transition-colors duration-300 ${
+                        className={`inline-block text-lg font-medium tracking-tight decoration-accent decoration-2 underline-offset-[5px] transition-colors duration-300 break-words ${
                           isSelected
                             ? "text-accent underline"
                             : "text-foreground group-hover:underline"

@@ -36,9 +36,9 @@ function NavLink({ href, external, children }: NavLinkProps) {
 export function SiteHeader() {
   return (
     <header className="border-b border-line">
-      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-6 md:px-10">
+      <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-6 md:px-10">
         <Wordmark />
-        <nav className="flex items-center gap-6 md:gap-8" aria-label="Site">
+        <nav className="flex shrink-0 items-center gap-4 sm:gap-6 md:gap-8" aria-label="Site">
           <NavLink href="/discover">Discover</NavLink>
           <NavLink href="/about">About</NavLink>
           <NavLink href={SITE_GITHUB_URL} external>

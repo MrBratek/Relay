@@ -11,10 +11,10 @@ interface IssueHeaderProps {
 export function IssueHeader({ owner, repo, issue }: IssueHeaderProps) {
   return (
     <header className="pb-16 pt-12">
-      <p className="text-sm text-secondary">
+      <p className="text-sm text-secondary break-words">
         {owner} / {repo} · Issue No. {issue.number}
       </p>
-      <h1 className="mt-3 max-w-3xl text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+      <h1 className="mt-3 min-w-0 max-w-3xl text-2xl font-semibold leading-tight tracking-tight break-words md:text-5xl">
         {issue.title}
       </h1>
       <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-secondary">

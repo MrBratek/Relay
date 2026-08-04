@@ -12,7 +12,7 @@ export default function AboutPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1440px] px-6 py-24 md:px-10">
+      <main className="mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-6 sm:py-24 md:px-10">
         <RouteFade>
           <ScrollReveal variant="up">
             <p className="text-sm uppercase tracking-widest text-secondary">
@@ -20,7 +20,7 @@ export default function AboutPage() {
             </p>
           </ScrollReveal>
           <ScrollReveal variant="up" delay={60}>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-6xl">
               {SITE_NAME} is a reading tool for{" "}
               <em className="font-serif font-normal italic">
                 open-source projects.

@@ -18,11 +18,16 @@
   --font-serif: var(--font-instrument-serif);
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, sans-serif;
+  overflow-wrap: anywhere;
 }
 
 ::selection {
@@ -47,6 +52,7 @@ select:focus-visible {
   line-height: 1.75;
   color: var(--foreground);
   overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .md > :first-child {
@@ -84,6 +90,7 @@ select:focus-visible {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 2px;
+  overflow-wrap: anywhere;
 }
 
 .md ul,
@@ -114,6 +121,7 @@ select:focus-visible {
   border-radius: 3px;
   font-size: 0.88em;
   padding: 0.15em 0.35em;
+  word-break: break-word;
 }
 
 .md pre {
@@ -121,6 +129,7 @@ select:focus-visible {
   margin: 1em 0;
   overflow-x: auto;
   padding: 1em;
+  max-width: 100%;
 }
 
 .md pre code {
@@ -145,6 +154,9 @@ select:focus-visible {
   border-collapse: collapse;
   font-size: 0.9em;
   margin: 1em 0;
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 .md th,

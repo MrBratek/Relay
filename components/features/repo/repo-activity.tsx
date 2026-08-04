@@ -30,12 +30,12 @@ export function RepoActivity({ activity }: { activity: RepositoryActivity }) {
             <li key={commit.sha} className="py-4">
               <a
                 href={commit.url}
-                className="group grid gap-2 sm:grid-cols-[1fr_auto] sm:items-baseline"
+                className="group grid gap-2 min-w-0 sm:grid-cols-[1fr_auto] sm:items-baseline"
               >
-                <span className="text-sm text-foreground transition-colors duration-300 group-hover:text-accent">
+                <span className="min-w-0 text-sm text-foreground transition-colors duration-300 group-hover:text-accent break-words">
                   {commitMessage(commit.message)}
                 </span>
-                <span className="font-mono text-xs tabular-nums text-secondary">
+                <span className="shrink-0 font-mono text-xs tabular-nums text-secondary">
                   {commit.sha.slice(0, 7)} · {commit.author} ·{" "}
                   {formatDate(commit.date)}
                 </span>

@@ -6,12 +6,12 @@ export default function RepoNotFound() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1440px] px-6 py-24 md:px-10">
+      <main className="mx-auto w-full max-w-[1440px] px-5 py-20 sm:px-6 sm:py-24 md:px-10">
         <RouteFade>
           <p className="text-sm uppercase tracking-widest text-secondary">
             Not found
           </p>
-          <h1 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight tracking-tight md:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-2xl font-semibold leading-tight tracking-tight sm:text-3xl md:text-5xl">
             Repository or issue{" "}
             <em className="font-serif font-normal italic">not found.</em>
           </h1>

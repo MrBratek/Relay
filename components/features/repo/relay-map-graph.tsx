@@ -149,7 +149,7 @@ export function RelayMapGraph({ map }: RelayMapGraphProps) {
       >
         <div
           ref={viewportRef}
-          className={`map-viewport relative aspect-[960/540] w-full min-w-[560px] select-none ${
+          className={`map-viewport relative aspect-[960/540] w-full select-none ${
             running ? "map-running" : ""
           }`}
         >

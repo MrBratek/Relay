@@ -65,7 +65,7 @@ export default async function RepoPage({ params }: RepoPageProps) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto w-full max-w-[1440px] px-6 py-12 md:px-10">
+      <main className="mx-auto w-full max-w-[1440px] px-5 py-10 sm:px-6 sm:py-12 md:px-10">
         <RouteFade>
           <RepoHeader repo={repository} />
           <ScrollReveal variant="up" delay={40}>

@@ -24,7 +24,7 @@ export function RepoForm() {
   return (
     <form onSubmit={handleSubmit} noValidate>
       <div className="group relative w-full">
-        <div className="flex w-full items-end gap-6 pb-3">
+        <div className="flex w-full items-end gap-4 pb-3 md:gap-6">
           <input
             type="text"
             value={value}
@@ -35,7 +35,7 @@ export function RepoForm() {
             placeholder="github.com/owner/repository"
             aria-label="GitHub repository URL"
             aria-invalid={error ? true : undefined}
-            className="h-12 w-full flex-1 rounded-none border-0 bg-transparent px-0 text-lg text-foreground placeholder:text-secondary/60 focus:outline-none"
+            className="h-12 w-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-0 text-base text-foreground placeholder:text-secondary/60 focus:outline-none md:text-lg"
           />
           <button
             type="submit"

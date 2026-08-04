@@ -14,11 +14,11 @@ interface RepoBriefProps {
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <li className="border-t border-line pt-3">
+    <li className="border-t border-line pt-3 min-w-0">
       <p className="text-xs uppercase tracking-widest text-secondary">
         {label}
       </p>
-      <p className="mt-2 text-sm text-foreground">{value}</p>
+      <p className="mt-2 min-w-0 text-sm break-words text-foreground">{value}</p>
     </li>
   );
 }
@@ -31,7 +31,7 @@ export function RepoBrief({ repo, activity, languages }: RepoBriefProps) {
 
   return (
     <Section title="Project Brief">
-      <p className="max-w-3xl text-xl leading-relaxed text-foreground md:text-2xl">
+      <p className="max-w-3xl text-lg leading-relaxed text-foreground sm:text-xl md:text-2xl">
         {repo.description ??
           `${repo.owner} maintains ${repo.name} as a public repository.`}
       </p>
@@ -60,7 +60,7 @@ export function RepoBrief({ repo, activity, languages }: RepoBriefProps) {
         />
       </ul>
       {writtenIn ? (
-        <p className="mt-10 max-w-3xl text-sm leading-relaxed text-secondary">
+        <p className="mt-10 max-w-3xl text-sm leading-relaxed text-secondary break-words">
           Written in {writtenIn}.
         </p>
       ) : null}
