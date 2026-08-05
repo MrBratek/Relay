@@ -8,6 +8,16 @@
   --line: #dad8d0;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #141412;
+    --foreground: #e8e6e0;
+    --secondary: #9d9a90;
+    --accent: #ff5c35;
+    --line: #2a2926;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -117,7 +127,7 @@ select:focus-visible {
 }
 
 .md code {
-  background: rgba(23, 23, 23, 0.07);
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
   border-radius: 3px;
   font-size: 0.88em;
   padding: 0.15em 0.35em;
@@ -125,7 +135,7 @@ select:focus-visible {
 }
 
 .md pre {
-  background: rgba(23, 23, 23, 0.07);
+  background: color-mix(in srgb, var(--foreground) 7%, transparent);
   margin: 1em 0;
   overflow-x: auto;
   padding: 1em;
@@ -557,16 +567,16 @@ select:focus-visible {
 }
 
 /* ---------------------------------------------------------------------------
-   Scrollbar · native, subtle
-   A narrow pill in the Relay accent that disappears into the page; no
-   arrows, no track, no shadows. Applies globally, nested scroll areas
-   included, and does not replace native scrolling.
---------------------------------------------------------------------------- */
+    Scrollbar · native, subtle
+    A narrow pill in the Relay accent that disappears into the page; no
+    arrows, no track, no shadows. Applies globally, nested scroll areas
+    included, and does not replace native scrolling.
+ --------------------------------------------------------------------------- */
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #ff5c35 transparent;
+  scrollbar-color: var(--accent) transparent;
 }
 
 /* Chromium / WebKit */
@@ -580,12 +590,12 @@ select:focus-visible {
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(255, 92, 53, 0.5);
+  background: color-mix(in srgb, var(--accent) 50%, transparent);
   border-radius: 999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 92, 53, 0.85);
+  background: color-mix(in srgb, var(--accent) 85%, transparent);
 }
 
 *::-webkit-scrollbar-button {

@@ -33,6 +33,7 @@ export interface RawGitHubRepository {
   archived: boolean;
   has_issues: boolean;
   owner: RawGitHubUser;
+  topics?: string[];
 }
 
 export interface RawGitHubLabel {
@@ -63,6 +64,55 @@ export interface RawGitHubCommit {
   };
 }
 
+export interface RawGitHubSearchRepository {
+  name: string;
+  full_name: string;
+  description: string | null;
+  html_url: string;
+  homepage: string | null;
+  default_branch: string | null;
+  language: string | null;
+  stargazers_count: number;
+  forks_count: number;
+  open_issues_count: number;
+  license: { spdx_id: string | null; name: string | null } | null;
+  updated_at: string;
+  pushed_at: string | null;
+  archived: boolean;
+  has_issues: boolean;
+  topics: string[];
+  owner: RawGitHubUser;
+}
+
+export function normalizeSearchRepository(
+  raw: RawGitHubSearchRepository,
+): Repository {
+  const license =
+    raw.license && (raw.license.spdx_id || raw.license.name)
+      ? (raw.license.spdx_id ?? raw.license.name)
+      : null;
+
+  return {
+    owner: raw.owner.login,
+    name: raw.name,
+    fullName: raw.full_name,
+    description: raw.description,
+    url: raw.html_url,
+    homepageUrl: raw.homepage,
+    defaultBranch: raw.default_branch ?? "main",
+    primaryLanguage: raw.language,
+    license,
+    stars: raw.stargazers_count,
+    forks: raw.forks_count,
+    openIssues: raw.open_issues_count,
+    updatedAt: raw.updated_at,
+    pushedAt: raw.pushed_at,
+    archived: raw.archived,
+    hasIssues: raw.has_issues,
+    topics: raw.topics ?? [],
+  };
+}
+
 export function normalizeRepository(raw: RawGitHubRepository): Repository {
   const license =
     raw.license && (raw.license.spdx_id || raw.license.name)
@@ -86,6 +136,7 @@ export function normalizeRepository(raw: RawGitHubRepository): Repository {
     pushedAt: raw.pushed_at,
     archived: raw.archived,
     hasIssues: raw.has_issues,
+    topics: raw.topics ?? [],
   };
 }
 

@@ -71,14 +71,14 @@ export default function RepoLoading() {
             >
               <path
                 d="M 260 180 L 520 120 L 760 300"
-                stroke="#171717"
+                stroke="var(--foreground)"
                 strokeOpacity="0.3"
                 strokeWidth="1"
                 strokeDasharray="5 9"
               />
               <path
                 d="M 260 180 L 520 400 L 760 300"
-                stroke="#171717"
+                stroke="var(--foreground)"
                 strokeOpacity="0.18"
                 strokeWidth="1"
                 strokeDasharray="5 9"
@@ -90,12 +90,12 @@ export default function RepoLoading() {
                 [760, 300],
               ].map(([x, y], index) => (
                 <g key={index}>
-                  <circle cx={x} cy={y} r="4" fill="#171717" opacity="0.5" />
+                  <circle cx={x} cy={y} r="4" fill="var(--foreground)" opacity="0.5" />
                   <circle
                     cx={x}
                     cy={y}
                     r="12"
-                    stroke="#ff5c35"
+                    stroke="var(--accent)"
                     strokeOpacity="0.35"
                     fill="none"
                   />

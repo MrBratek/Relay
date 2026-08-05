@@ -19,9 +19,10 @@ interface RepoReadmeProps {
   readme: string;
   owner: string;
   repo: string;
+  branch?: string;
 }
 
-export function RepoReadme({ readme, owner, repo }: RepoReadmeProps) {
+export function RepoReadme({ readme, owner, repo, branch = "main" }: RepoReadmeProps) {
   const isLong = readme.length > README_EXPAND_THRESHOLD;
   const excerpt = isLong ? readmeExcerpt(readme) : "";
 
@@ -55,11 +56,15 @@ export function RepoReadme({ readme, owner, repo }: RepoReadmeProps) {
             Expand the full README
           </summary>
           <div className="mt-5">
-            <Markdown>{readme}</Markdown>
+            <Markdown owner={owner} repo={repo} branch={branch}>
+              {readme}
+            </Markdown>
           </div>
         </details>
       ) : (
-        <Markdown>{readme}</Markdown>
+        <Markdown owner={owner} repo={repo} branch={branch}>
+          {readme}
+        </Markdown>
       )}
     </Section>
   );

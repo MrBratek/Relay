@@ -15,6 +15,7 @@ export interface Repository {
   pushedAt: string | null;
   archived: boolean;
   hasIssues: boolean;
+  topics: string[];
 }
 
 export interface RepositoryLanguage {

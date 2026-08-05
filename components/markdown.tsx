@@ -1,26 +1,60 @@
+"use client";
+
+import { memo, useMemo } from "react";
 import { marked } from "marked";
 import sanitizeHtml from "sanitize-html";
+import { resolveRelativeImagesInHtml, resolveRelativeLinksInHtml } from "@/lib/readme";
 
 const sanitizeOptions: sanitizeHtml.IOptions = {
   allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img", "input"]),
   allowedAttributes: {
     ...sanitizeHtml.defaults.allowedAttributes,
-    a: ["href", "title"],
+    a: ["href", "title", "target", "rel"],
     img: ["src", "alt", "title"],
     input: ["type", "checked", "disabled"],
   },
+  allowedSchemes: ["http", "https", "data", "mailto"],
+  transformTags: {
+    a: (tagName: string, attribs: sanitizeHtml.Attributes) => {
+      if (
+        attribs.href?.startsWith("http://") ||
+        attribs.href?.startsWith("https://")
+      ) {
+        return {
+          tagName,
+          attribs: {
+            ...attribs,
+            target: "_blank",
+            rel: "noopener noreferrer",
+          },
+        };
+      }
+      return { tagName, attribs };
+    },
+  },
 };
 
-function renderMarkdown(markdown: string): string {
-  const html = marked.parse(markdown, { gfm: true, breaks: true });
-  return sanitizeHtml(typeof html === "string" ? html : "", sanitizeOptions);
+interface MarkdownProps {
+  children: string;
+  owner?: string;
+  repo?: string;
+  branch?: string;
 }
 
-export function Markdown({ children }: { children: string }) {
-  return (
-    <div
-      className="md"
-      dangerouslySetInnerHTML={{ __html: renderMarkdown(children) }}
-    />
-  );
+function MarkdownComponent({ children, owner, repo, branch }: MarkdownProps) {
+  const html = useMemo(() => {
+    const raw = marked.parse(children, { gfm: true, breaks: true });
+    let result = sanitizeHtml(typeof raw === "string" ? raw : "", sanitizeOptions);
+
+    if (owner && repo && branch) {
+      result = resolveRelativeImagesInHtml(result, owner, repo, branch);
+      result = resolveRelativeLinksInHtml(result, owner, repo, branch);
+    }
+
+    return result;
+  }, [children, owner, repo, branch]);
+
+  return <div className="md" dangerouslySetInnerHTML={{ __html: html }} />;
 }
+
+export const Markdown = memo(MarkdownComponent);

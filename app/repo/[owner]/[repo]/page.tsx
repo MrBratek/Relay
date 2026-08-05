@@ -87,7 +87,12 @@ export default async function RepoPage({ params }: RepoPageProps) {
           ) : null}
           {readme ? (
             <ScrollReveal variant="up" delay={40}>
-              <RepoReadme readme={readme} owner={owner} repo={repo} />
+              <RepoReadme
+                readme={readme}
+                owner={owner}
+                repo={repo}
+                branch={repository.defaultBranch}
+              />
             </ScrollReveal>
           ) : null}
         </RouteFade>

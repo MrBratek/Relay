@@ -17,10 +17,12 @@ import {
   normalizeLabel,
   normalizeLanguages,
   normalizeRepository,
+  normalizeSearchRepository,
   type RawGitHubCommit,
   type RawGitHubIssue,
   type RawGitHubLabel,
   type RawGitHubRepository,
+  type RawGitHubSearchRepository,
 } from "./normalize";
 
 const GITHUB_API_BASE = "https://api.github.com";
@@ -161,4 +163,88 @@ export async function fetchOptional<T>(request: Promise<T>): Promise<T | null> {
     if (error instanceof GitHubRateLimitError) throw error;
     return null;
   }
+}
+
+export interface DiscoverFilters {
+  query?: string;
+  language?: string;
+  topic?: string;
+  goodFirstIssues?: boolean;
+  helpWanted?: boolean;
+  minStars?: number;
+  pushedAfter?: string;
+  sort?: "stars" | "forks" | "help-wanted-issues" | "updated";
+  order?: "asc" | "desc";
+  perPage?: number;
+  page?: number;
+}
+
+export interface DiscoverResult {
+  totalCount: number;
+  repositories: Repository[];
+}
+
+/**
+ * Searches public GitHub repositories using the Search API. Builds a query
+ * string from structured filters so the endpoint does the heavy lifting.
+ * Results are normalized into the same Repository shape used elsewhere.
+ */
+export async function discoverRepositories(
+  filters: DiscoverFilters = {},
+): Promise<DiscoverResult> {
+  const parts: string[] = [];
+
+  if (filters.query?.trim()) {
+    parts.push(filters.query.trim());
+  }
+
+  if (filters.language) {
+    parts.push(`language:${filters.language}`);
+  }
+
+  if (filters.topic) {
+    parts.push(`topic:${filters.topic}`);
+  }
+
+  if (filters.goodFirstIssues) {
+    parts.push("good-first-issues:>=1");
+  }
+
+  if (filters.helpWanted) {
+    parts.push("help-wanted-issues:>=1");
+  }
+
+  if (filters.minStars && filters.minStars > 0) {
+    parts.push(`stars:>=${filters.minStars}`);
+  }
+
+  if (filters.pushedAfter) {
+    parts.push(`pushed:>=${filters.pushedAfter}`);
+  }
+
+  const searchQuery = parts.length > 0 ? parts.join(" ") : "stars:>=1000";
+
+  const params = new URLSearchParams({
+    q: searchQuery,
+    per_page: String(Math.min(filters.perPage ?? 24, 100)),
+    page: String(Math.max(filters.page ?? 1, 1)),
+  });
+
+  if (filters.sort) {
+    params.set("sort", filters.sort);
+  }
+  if (filters.order) {
+    params.set("order", filters.order);
+  }
+
+  const data = await json<{
+    total_count: number;
+    incomplete_results: boolean;
+    items: RawGitHubSearchRepository[];
+  }>(`/search/repositories?${params.toString()}`);
+
+  return {
+    totalCount: data.total_count,
+    repositories: data.items.map(normalizeSearchRepository),
+  };
 }
